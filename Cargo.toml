@@ -1,0 +1,9 @@
+[package]
+name = "bwt-compress"
+version = "0.1.0"
+edition = "2021"
+description = "Burrows-Wheeler transform, suffix array construction, move-to-front encoding, run-length encoding, and BWT-based compression pipeline"
+license = "MIT"
+repository = "https://github.com/SuperInstance/bwt-compress"
+keywords = ["bwt", "compression", "suffix-array", "rle", "move-to-front"]
+categories = ["algorithms", "compression"]
