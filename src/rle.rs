@@ -4,7 +4,10 @@
 
 /// Encode using run-length encoding.
 ///
-/// Returns pairs of (value, count) packed: value, count_high, count_low for counts > 1.
+/// Each run becomes three bytes: value, count_high, count_low. A single byte has
+/// count 0. Data without runs grows three times.
+///
+/// [`compress`](crate::compress) does not use this format.
 pub fn rle_encode(data: &[u8]) -> Vec<u8> {
     if data.is_empty() {
         return vec![];

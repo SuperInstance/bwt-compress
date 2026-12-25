@@ -13,7 +13,7 @@ pub mod suffix;
 
 pub use bwt::{bwt_inverse, bwt_transform};
 pub use mtf::{mtf_decode, mtf_encode};
-pub use pipeline::{compress, decompress};
+pub use pipeline::{compress, decompress, try_decompress, Corrupt};
 pub use rle::{rle_decode, rle_encode};
 pub use suffix::build_suffix_array;
 
@@ -25,7 +25,7 @@ mod tests {
     #[test]
     fn test_bwt_banana() {
         let input = b"banana";
-        let (transformed, idx) = bwt_transform(input);
+        let (_, idx) = bwt_transform(input);
         assert_eq!(idx, 3); // Known index for "banana"
     }
 
@@ -40,7 +40,7 @@ mod tests {
     #[test]
     fn test_bwt_empty() {
         let input: &[u8] = b"";
-        let (transformed, idx) = bwt_transform(input);
+        let (transformed, _) = bwt_transform(input);
         assert!(transformed.is_empty());
     }
 
