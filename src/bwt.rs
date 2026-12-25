@@ -25,9 +25,7 @@ pub fn bwt_transform(data: &[u8]) -> (Vec<u8>, usize) {
     }
 
     // The BWT is the last column of the sorted rotation matrix
-    let bwt: Vec<u8> = sa.iter()
-        .map(|&i| data[(i + n - 1) % n])
-        .collect();
+    let bwt: Vec<u8> = sa.iter().map(|&i| data[(i + n - 1) % n]).collect();
 
     (bwt, orig_idx)
 }

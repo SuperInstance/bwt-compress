@@ -36,13 +36,11 @@ pub fn build_suffix_array(data: &[u8]) -> Vec<usize> {
             tmp[sa[i]] = tmp[sa[i - 1]];
             let prev = sa[i - 1];
             let curr = sa[i];
-            if rank[prev] != rank[curr]
-                || {
-                    let rp = if prev + kk < n { rank[prev + kk] } else { -1 };
-                    let rc = if curr + kk < n { rank[curr + kk] } else { -1 };
-                    rp != rc
-                }
-            {
+            if rank[prev] != rank[curr] || {
+                let rp = if prev + kk < n { rank[prev + kk] } else { -1 };
+                let rc = if curr + kk < n { rank[curr + kk] } else { -1 };
+                rp != rc
+            } {
                 tmp[sa[i]] += 1;
             }
         }

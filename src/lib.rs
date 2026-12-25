@@ -6,16 +6,16 @@
 //! run-length encoding, and a complete compression pipeline.
 
 pub mod bwt;
-pub mod suffix;
 pub mod mtf;
-pub mod rle;
 pub mod pipeline;
+pub mod rle;
+pub mod suffix;
 
-pub use bwt::{bwt_transform, bwt_inverse};
-pub use suffix::build_suffix_array;
-pub use mtf::{mtf_encode, mtf_decode};
-pub use rle::{rle_encode, rle_decode};
+pub use bwt::{bwt_inverse, bwt_transform};
+pub use mtf::{mtf_decode, mtf_encode};
 pub use pipeline::{compress, decompress};
+pub use rle::{rle_decode, rle_encode};
+pub use suffix::build_suffix_array;
 
 #[cfg(test)]
 mod tests {

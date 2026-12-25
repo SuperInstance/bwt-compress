@@ -2,9 +2,9 @@
 //!
 //! Combines BWT, move-to-front, and RLE for a complete compression chain.
 
-use crate::bwt::{bwt_transform, bwt_inverse};
-use crate::mtf::{mtf_encode, mtf_decode};
-use crate::rle::{rle_encode, rle_decode};
+use crate::bwt::{bwt_inverse, bwt_transform};
+use crate::mtf::{mtf_decode, mtf_encode};
+use crate::rle::{rle_decode, rle_encode};
 
 /// Compress data using the BWT → MTF → RLE pipeline.
 ///
