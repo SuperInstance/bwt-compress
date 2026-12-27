@@ -5,6 +5,7 @@
 //! Provides suffix array construction, BWT, move-to-front encoding,
 //! run-length encoding, and a complete compression pipeline.
 
+#![forbid(unsafe_code)]
 pub mod bwt;
 pub mod mtf;
 pub mod pipeline;
